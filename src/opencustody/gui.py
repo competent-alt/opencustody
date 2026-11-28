@@ -39,7 +39,12 @@ def main() -> None:
 
     api._on_locked = on_locked
     api._window = window
-    window.events.closed += lambda: api.lock()
+
+    def on_closed() -> None:
+        # Return nothing: pywebview stores handler results in a set, and lock() returns a dict.
+        api.lock()
+
+    window.events.closed += on_closed
     # http_server: serve web/ from a private 127.0.0.1 port so the CSP's 'self' works.
     # private_mode: no cookies, cache or local storage persisted to disk.
     webview.start(http_server=True, private_mode=True, debug=False)

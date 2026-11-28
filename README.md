@@ -61,6 +61,12 @@ Activate it (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` el
 pip install -e .
 ```
 
+On Linux (including WSL), install the pinned Qt web view instead, so no system packages are needed:
+
+```bash
+pip install -e ".[linux]"
+```
+
 ```bash
 opencustody
 ```

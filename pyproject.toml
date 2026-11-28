@@ -26,6 +26,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "pip-audit", "bandit"]
+# Linux GUI backend for pywebview (Windows/macOS use the built-in web view). Pinned here
+# rather than via pywebview[qt], which leaves the Qt versions unpinned.
+linux = ["PyQt6==6.12.1", "PyQt6-WebEngine==6.140.1", "QtPy==2.4.3"]
 
 [project.gui-scripts]
 opencustody = "opencustody.gui:main"

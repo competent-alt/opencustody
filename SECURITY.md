@@ -43,8 +43,10 @@ No software can promise "zero vulnerabilities", and this project does not. What 
 
 The window is an HTML page rendered by the operating system's web view (via `pywebview`).
 * The page loads only bundled local files over a private 127.0.0.1 port and runs under a strict
-  Content-Security-Policy: no inline scripts, no `eval`, and `connect-src 'none'`, so the UI itself
-  cannot make network requests. Every network call happens in Python.
+  Content-Security-Policy: no inline scripts and `connect-src 'none'`, so the UI itself cannot make
+  network requests. Every network call happens in Python. `script-src` includes `'unsafe-eval'`
+  because pywebview builds its JS bridge with `new Function` and runs `evaluate_js` through `eval`;
+  without it the page cannot reach `WalletApi`.
 * The page can only call the methods of `WalletApi` (`webapi.py`). It never receives the seed or
   private keys. It only sees addresses, balances, and the words while you are creating a backup.
 * All data is inserted into the page with `textContent`, never as HTML.
